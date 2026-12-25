@@ -16,7 +16,7 @@ The dependency update policy is defined in [`renovate-config.json`](renovate-con
   - Automerges non-major updates (`minor`, `patch`, `pin`, `digest`) across `pre-commit`, `github-actions`, `pep621`/`uv`, `mise`, `dockerfile`/`docker-compose` (keeping Python minor runtime tag upgrades in a separate PR), `npm`, non-breaking `cargo`, and `custom.regex` managers.
   - Keeps `major` updates, breaking `0.x` Cargo crates, `github-rest-api`, and `lockFileMaintenance` non-automerged, gating `major`/breaking updates behind `dependencyDashboardApproval: true`.
 - **Immediate Security Remediation**: Scans GitHub Advisories and Google [OSV.dev](https://osv.dev) (`osvVulnerabilityAlerts` + dashboard summary). Security fixes bypass weekly schedules and cooldowns (`minimumReleaseAge: null`).
-- **Weekly Lockfile Maintenance**: Runs Monday mornings (`before 6am on monday`) with `automerge: false` to refresh transitive dependencies.
+- **Weekly Lockfile Maintenance**: Runs Monday mornings (`before 6am on monday`) with `automerge: false` to refresh transitive dependencies. Unlike other PRs, an open lock file PR is not updated mid-week (`updateNotScheduled: false`): every push to `main` or new transitive release would start another full CI run. Use the rebase checkbox in the PR to update it earlier.
 - **Custom Managers & Datasources**:
   - OpenTofu `.tftpl` compose files (`(?:docker-)?compose*.ya?ml.tftpl`) for hardcoded container images and optional digests.
   - `# renovate: datasource=... depName=...` annotations in YAML files (both inline and preceding-line formats, without interfering with repo-local custom datasources omitting `depName=`).
