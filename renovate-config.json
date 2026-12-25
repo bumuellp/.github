@@ -32,6 +32,7 @@
     "schedule": [
       "before 6am on monday"
     ],
+    "updateNotScheduled": false,
     "automerge": false
   },
   "customDatasources": {
