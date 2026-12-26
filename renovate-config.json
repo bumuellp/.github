@@ -167,6 +167,28 @@
       "groupName": null
     },
     {
+      "description": "Helm chart default images: raise the chart version with every update, otherwise the new chart is not published",
+      "matchManagers": ["helm-values"],
+      "matchFileNames": ["charts/**"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "charts",
+      "bumpVersions": [
+        {
+          "name": "chart version",
+          "filePatterns": ["{{packageFileDir}}/Chart.{yaml,yml}"],
+          "matchStrings": ["(?:^|\\n)version:\\s*[\"']?(?<version>[^\\s\"']+)"],
+          "bumpType": "patch"
+        }
+      ]
+    },
+    {
+      "description": "Group non-major image updates per Helm chart, so that its version goes up once",
+      "matchManagers": ["helm-values"],
+      "matchFileNames": ["charts/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "groupName": "{{{parentDir}}} chart images"
+    },
+    {
       "description": "Node.js and npm ecosystem",
       "matchManagers": ["npm"],
       "semanticCommitType": "chore",

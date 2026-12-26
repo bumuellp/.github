@@ -15,6 +15,7 @@ The dependency update policy is defined in [`renovate-config.json`](renovate-con
   - Uses `platformAutomerge: true` (native GitHub auto-merge where available, falling back to Renovate-managed merge on GitHub Free private repos), with `assigneesFromCodeOwners: true` and `reviewersFromCodeOwners: true` (Renovate automatically skips requesting reviewers on automerged PRs unless checks fail).
   - Automerges non-major updates (`minor`, `patch`, `pin`, `digest`) across `pre-commit`, `github-actions`, `pep621`/`uv`, `mise`, `dockerfile`/`docker-compose` (keeping Python minor runtime tag upgrades in a separate PR), `npm`, non-breaking `cargo`, and `custom.regex` managers.
   - Keeps `major` updates, breaking `0.x` Cargo crates, `github-rest-api`, and `lockFileMaintenance` non-automerged, gating `major`/breaking updates behind `dependencyDashboardApproval: true`.
+- **Helm Charts**: Image updates in `charts/*/values.yaml` also raise the patch version in the `Chart.yaml` next to it, because a chart is only published with a new version. Non-major updates are grouped into one PR per chart and are not automerged.
 - **Immediate Security Remediation**: Scans GitHub Advisories and Google [OSV.dev](https://osv.dev) (`osvVulnerabilityAlerts` + dashboard summary). Security fixes bypass weekly schedules and cooldowns (`minimumReleaseAge: null`).
 - **Weekly Lockfile Maintenance**: Runs Monday mornings (`before 6am on monday`) with `automerge: false` to refresh transitive dependencies. Unlike other PRs, an open lock file PR is not updated mid-week (`updateNotScheduled: false`): every push to `main` or new transitive release would start another full CI run. Use the rebase checkbox in the PR to update it earlier.
 - **Custom Managers & Datasources**:
@@ -22,7 +23,7 @@ The dependency update policy is defined in [`renovate-config.json`](renovate-con
   - `# renovate: datasource=... depName=...` annotations in YAML files (both inline and preceding-line formats, without interfering with repo-local custom datasources omitting `depName=`).
   - `.tofu-version` files tracked against `opentofu/opentofu` GitHub releases.
   - `.github-api-version` files tracked against `https://api.github.com/versions` via custom datasource `github-api-versions` (labeled `api-breaking-change`).
-- **Multi-Ecosystem Support**: `uv`/`pep621`, `npm`, `cargo`, `mise`, `dockerfile`, `docker-compose`, `github-actions`, `pre-commit`, and custom regex/Dockerfile annotations.
+- **Multi-Ecosystem Support**: `uv`/`pep621`, `npm`, `cargo`, `mise`, `dockerfile`, `docker-compose`, `helm-values`, `github-actions`, `pre-commit`, and custom regex/Dockerfile annotations.
 
 ### How to use in child repositories
 

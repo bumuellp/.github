@@ -179,6 +179,13 @@ const EXPECTED = [
     datasource: "docker",
   },
   {
+    manager: "helm-values",
+    packageFile: "charts/sample/values.yaml",
+    depName: "grafana/grafana",
+    currentValue: "13.3.1",
+    datasource: "docker",
+  },
+  {
     manager: "regex",
     packageFile: ".tofu-version",
     depName: "opentofu/opentofu",
