@@ -1,0 +1,4 @@
+---
+image:
+  repository: grafana/grafana
+  tag: 13.3.1
