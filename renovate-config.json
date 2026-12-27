@@ -17,7 +17,7 @@
   "prHourlyLimit": 2,
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
-  "prCreation": "not-pending",
+  "prCreation": "immediate",
   "platformAutomerge": true,
   "vulnerabilityAlerts": {
     "enabled": true,
